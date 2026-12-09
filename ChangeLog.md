@@ -1,5 +1,7 @@
 Release 3.4.3:
   - feature: new datatype "join" for json register definitions, joins several register groups with a "separator" (default "."), e.g. firmware versions (1.12.0)
+  - fix: enabling ETH mode only on supported ESP32 variants with internal Ethernet MAC (classic ESP32, no ESP32-S2/S3/C3 variants)
+  - feature: force ID-Data Request after changing transmission interval for ID-Data (#180)
   
 Release 3.4.2:
   - feature: specific board settings via board.h, important for ESP32-C3

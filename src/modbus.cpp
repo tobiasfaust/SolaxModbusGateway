@@ -1557,6 +1557,7 @@ void modbus::LoadJsonConfig(bool firstrun) {
   uint8_t pin_Relay2_old   = this->pin_Relay2;
   bool enableRelays_old  = this->enableRelays;
   bool enableSetters_old = this->Conf_EnableSetters;
+  uint16_t TxIntervalIdData_old = this->TxIntervalIdData;
 
   Config->disabledGPIO.deleteAll(BaseConfig::GpioIdentifier::MODBUS);
 
@@ -1655,6 +1656,7 @@ void modbus::LoadJsonConfig(bool firstrun) {
      (enableRelays_old != this->enableRelays) ||
      (pin_Relay1_old  != this->pin_Relay1)  ||
      (pin_Relay2_old  != this->pin_Relay2) ||
+     (TxIntervalIdData_old != this->TxIntervalIdData) ||
      (InverterType_old.name != this->InverterType.name))) { 
     
     this->init(false);
