@@ -40,7 +40,8 @@ void openwb::LoadAvailableOpenWbVersions() {
     return;
   }
 
-  for (JsonObject v : doc.as<JsonArray>()) {
+  JsonArray versions = doc.as<JsonArray>();
+  for (JsonObject v : versions) {
     OpenWBVersions->push_back(v["version"].as<String>());
     Config->logN(3, "OpenWB Version found: %s", v["version"].as<String>().c_str());
   }
@@ -66,9 +67,11 @@ void openwb::LoadOpenWBTopicsFromJson() {
 
   this->OpenWBTopics->clear();
 
-  for (JsonObject v : doc.as<JsonArray>()) {
+  JsonArray versions = doc.as<JsonArray>();
+  for (JsonObject v : versions) {
     if (v["version"].as<String>() == this->_version) {
-      for (JsonObject topic : v["topics"].as<JsonArray>()) {
+      JsonArray topics = v["topics"].as<JsonArray>();
+      for (JsonObject topic : topics) {
         for (JsonPair kv : topic) {
           openwb_t t = {};
           t.key = kv.key().c_str();

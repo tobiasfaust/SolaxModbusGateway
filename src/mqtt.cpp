@@ -55,12 +55,12 @@ MQTT::MQTT(const char* MqttServer, uint16_t MqttPort, String MqttBasepath, Strin
       // reserve all ETH pins
       Config->disabledGPIO.addValues(shield->blockedGpio, BaseConfig::GpioIdentifier::ETH);
 
-      // ETH.begin(1, 16, 23, 18, ETH_PHY_LAN8720, ETH_CLOCK_GPIO0_IN);
-      ETH.begin(shield->PHY_ADDR,
-                shield->PHY_POWER,
+      // ETH.begin(ETH_PHY_LAN8720, 1, 23, 18, 16 , ETH_CLOCK_GPIO0_IN);
+      ETH.begin(shield->PHY_TYPE,
+                shield->PHY_ADDR,
                 shield->PHY_MDC,
                 shield->PHY_MDIO,
-                shield->PHY_TYPE,
+                shield->PHY_POWER,
                 shield->CLK_MODE);
 
       this->WaitForConnect();
@@ -228,7 +228,7 @@ void MQTT::reconnect() {
     snprintf (topic, sizeof(topic), "%s-%s", this->mqtt_root.c_str(), String(random(0xffff)).c_str());
   } else {
     Config->logN(1, "Using fixed MQTT ClientID");
-    snprintf (topic, sizeof(topic), "%s-%08X", this->mqtt_root.c_str(), ESP_getChipId());
+    snprintf (topic, sizeof(topic), "%s-%08X", this->mqtt_root.c_str(), static_cast<unsigned int>(ESP_getChipId()));
   }
   snprintf(LWT, sizeof(LWT), "%s/state", this->mqtt_root.c_str());
 
@@ -305,7 +305,7 @@ String MQTT::getTopic(String subtopic, bool fulltopic) {
   if (!fulltopic) {
     return std::move((this->mqtt_basepath.length()>0?this->mqtt_basepath + "/":"") + this->mqtt_root +  "/" + subtopic);
   }
-  return std::move(subtopic);
+  return subtopic;
 }
 
 void MQTT::Publish_IP() {
@@ -419,7 +419,7 @@ void MQTT::loop() {
       char buffer[100] = {0};
       memset(buffer, 0, sizeof(buffer));
 
-      snprintf(buffer, sizeof(buffer), "%d kb", ESP.getFreeHeap() / 1024);
+      snprintf(buffer, sizeof(buffer), "%lu kb", (ESP.getFreeHeap() / 1024));
       this->Publish_String("memory", buffer, false);
 
       snprintf(buffer, sizeof(buffer), "%d", WiFi.RSSI());

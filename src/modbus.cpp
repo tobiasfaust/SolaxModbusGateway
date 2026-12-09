@@ -390,11 +390,13 @@ void modbus::LoadInverterConfigFromJson() {
   //this->Conf_LiveDataFunctionCodePos= int(doc[this->InverterType.name]["config"]["LiveDataFunctionCodePos"]);
   
   Conf_RequestLiveData->clear();
-  for (JsonArray arr : doc[this->InverterType.name]["config"]["RequestLiveData"].as<JsonArray>()) {
+  JsonArrayConst requestLiveData = doc[this->InverterType.name]["config"]["RequestLiveData"].as<JsonArrayConst>();
+  for (JsonArrayConst arr : requestLiveData) {
   
     std::vector<byte> t = {};
-    for (String x : arr) {
-      byte e = this->String2Byte(x);
+    for (JsonVariantConst x : arr) {
+      String value = x.as<String>();
+      byte e = this->String2Byte(value);
       t.push_back(e);
     }
     t.push_back(DATAISLIVE); // last byte is datatype
@@ -402,11 +404,13 @@ void modbus::LoadInverterConfigFromJson() {
   }
   
   Conf_RequestIdData->clear();
-  for (JsonArray arr : doc[this->InverterType.name]["config"]["RequestIdData"].as<JsonArray>()) {
+  JsonArrayConst requestIdData = doc[this->InverterType.name]["config"]["RequestIdData"].as<JsonArrayConst>();
+  for (JsonArrayConst arr : requestIdData) {
 
     std::vector<byte> t = {};
-    for (String x : arr) {
-      byte e = this->String2Byte(x);
+    for (JsonVariantConst x : arr) {
+      String value = x.as<String>();
+      byte e = this->String2Byte(value);
       t.push_back(e);
     }
     t.push_back(DATAISID); // last byte is datatype
