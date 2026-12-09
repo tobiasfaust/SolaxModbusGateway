@@ -49,7 +49,7 @@ MQTT::MQTT(const char* MqttServer, uint16_t MqttPort, String MqttBasepath, Strin
                              std::placeholders::_1));
 
   if (Config->GetUseETH()) {
-    #ifdef ESP32
+    #if defined(ESP32) && CONFIG_ETH_USE_ESP32_EMAC
       eth_shield_t* shield = this->GetEthShield(Config->GetLANBoard());
      
       // reserve all ETH pins
@@ -64,6 +64,11 @@ MQTT::MQTT(const char* MqttServer, uint16_t MqttPort, String MqttBasepath, Strin
                 shield->CLK_MODE);
 
       this->WaitForConnect();
+    #else
+      // Chip ohne internen Ethernet-MAC (ESP8266, ESP32-S2/S3/C3): Fallback auf WiFi
+      Config->logN(1, "ETH is not supported on this chip, using WiFi instead");
+      Config->disabledGPIO.deleteAll(BaseConfig::GpioIdentifier::ETH); // free all ETH pins
+      improvSerial.ConnectToWifi();
     #endif
 
   } else {

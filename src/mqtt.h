@@ -26,7 +26,10 @@
 #endif
 
 
-#ifdef ESP32
+#if defined(ESP32) && CONFIG_ETH_USE_ESP32_EMAC
+  // nur Chips mit internem Ethernet-MAC (klassischer ESP32):
+  // eth_clock_mode_t und die RMII-Variante von ETH.begin() existieren
+  // auf ESP32-S2/S3/C3 nicht
 
   struct eth_shield_t {
   String name;
@@ -56,21 +59,22 @@
       blockedGpio(blk) {}
 };
 
-#elif defined(ESP8266)
+#else
+  // Chips ohne internen Ethernet-MAC (ESP8266, ESP32-S2/S3/C3)
   typedef struct {
       String name;
   } eth_shield_t;
 #endif
 
 class MQTT: PubSubClient {
-  #ifdef ESP32
+  #if defined(ESP32) && CONFIG_ETH_USE_ESP32_EMAC
     std::vector<eth_shield_t> lan_shields = {
         {"WT32-ETH01", 1, 16, 23, 18, ETH_PHY_LAN8720, ETH_CLOCK_GPIO0_IN, {16, 23, 18, 19, 21, 22}}
         //{"TTGO T-ETH", 0, 0, 23, 18, ETH_PHY_LAN8720, ETH_CLOCK_GPIO0_IN, {2, 4, 15}},
         //{"AI-Thinker", 0, -1, 23, 18, ETH_PHY_LAN8720, ETH_CLOCK_GPIO0_IN, {2, 4, 15}},
         //{"M5Stack",   0, -1, 23, 18, ETH_PHY_LAN8720, ETH_CLOCK_GPIO0_IN, {2, 4, 15}}
         };
-  #elif defined(ESP8266)
+  #else
     std::vector<eth_shield_t> lan_shields = {
       {"test1"},
       {"test2"}};
