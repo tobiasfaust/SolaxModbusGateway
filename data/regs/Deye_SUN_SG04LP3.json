@@ -170,6 +170,7 @@
                     "realname": "Total Charge of the battery",
                     "datatype": "float",
                     "factor": 0.1,
+                    "openwbtopic": "setbatimpwh",
                     "unit": "KWh"
                 },
                 {
@@ -183,6 +184,7 @@
                     "realname": "Total Discharge of the battery",
                     "datatype": "float",
                     "factor": 0.1,
+                    "openwbtopic": "setbatexpwh",
                     "unit": "KWh"
                 },
                 {
@@ -218,6 +220,7 @@
                     "realname": "Total Grid Buy Power",
                     "datatype": "float",
                     "factor": 0.1,
+                    "openwbtopic": "setcoimp",
                     "unit": "KWh"
                 },
                 {
@@ -231,6 +234,7 @@
                     "realname": "Total Grid Sell Power",
                     "datatype": "float",
                     "factor": 0.1,
+                    "openwbtopic": "setcoexp",
                     "unit": "KWh"
                 },
                 {
@@ -323,6 +327,7 @@
                     "realname": "Total PV Power",
                     "datatype": "float",
                     "factor": 0.1,
+                    "openwbtopic": "setpvw",
                     "unit": "KWh"
                 },
                 {
@@ -337,7 +342,7 @@
                     "datatype": "float",
                     "factor": 100,
                     "openwbtopic": "setpvwh",
-                    "unit": "KWh"
+                    "unit": "Wh"
                 },
                 {
                     "position": [
@@ -405,6 +410,7 @@
                     "name": "BatteryCapacity",
                     "realname": "Battery Capacity",
                     "datatype": "integer",
+                    "openwbtopic": "setbatsoc",
                     "unit": "%"
                 },
                 {
@@ -415,6 +421,7 @@
                     "name": "BatteryOutputPower",
                     "realname": "Battery Output Power",
                     "datatype": "integer",
+                    "openwbtopic": "setbatw",
                     "unit": "W"
                 },
                 {
@@ -669,6 +676,7 @@
                     "name": "OutOfGridTotalPower",
                     "realname": "Out of Grid Total Power",
                     "datatype": "integer",
+                    "openwbtopic": "setcow",
                     "unit": "W"
                 },
                 {
