@@ -229,7 +229,7 @@ void MyWebServer::handleRoot(AsyncWebServerRequest *request) {
 
 void MyWebServer::handleFavIcon(AsyncWebServerRequest *request) {
   AsyncWebServerResponse *response = request->beginResponse(200, "image/x-icon", FAVICON, sizeof(FAVICON));
-  response->addHeader("Content-Encoding", "gzip");
+  // FAVICON in favicon.h is a plain .ico (header 00 00 01 00), not gzip compressed
   request->send(response);
 }
 
