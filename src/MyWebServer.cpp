@@ -124,8 +124,12 @@ void MyWebServer::onWsEvent(AsyncWebSocket * server, AsyncWebSocketClient * clie
         } else if (subaction && subaction == "modbus_data") {
           push_back_unique(_wsclientRequests, {client->id(), wsclient_t::MODBUS_DATA});
           mb->onValues(std::bind(&MyWebServer::sendWebSocketMessage, this, std::placeholders::_1, msg, client->id()), options);
+          options = nullptr; // ownership passed to modbus::onValues
         }
       }
+
+      // options not handed over to modbus::onValues -> free them here
+      if (options) { delete options; options = nullptr; }
 
       if (action && action == "reset") {
         if (handleReset()) {
