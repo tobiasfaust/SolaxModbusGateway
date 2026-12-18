@@ -5,6 +5,12 @@
 
 name: Build&Deploy
 on:
+  pull_request:
+    branches:
+      - master
+      - stable
+      - prelive
+      - development
   push:
     branches:
       - master
@@ -118,6 +124,7 @@ jobs:
           path: artifacts/*
 
   web-installer:
+    if: github.event_name == 'push'
     needs: [build]
     runs-on: ubuntu-latest
     env:
@@ -173,7 +180,9 @@ jobs:
     needs: [build]
     
     runs-on: ubuntu-latest
-    if: endsWith(github.ref, 'master') || endsWith(github.ref, 'stable') || endsWith(github.ref, 'prelive')
+    if: >-
+      github.event_name == 'push' &&
+      (endsWith(github.ref, 'master') || endsWith(github.ref, 'stable') || endsWith(github.ref, 'prelive'))
     
     env:
       GITHUB_REPOSITORY: ${{ github.event.repository.name }}
