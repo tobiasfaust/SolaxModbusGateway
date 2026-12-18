@@ -51,6 +51,9 @@ jobs:
           - firmware: firmware_ESP32-S2
             architecture: ESP32-S2
             subvariant: standard
+          - firmware: firmware_ESP32-S2_psram
+            architecture: ESP32-S2
+            subvariant: with-psram
           - firmware: firmware_ESP32-S3
             architecture: ESP32-S3
             subvariant: standard
