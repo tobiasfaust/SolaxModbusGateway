@@ -1,0 +1,14 @@
+{
+    "name": "SolaxModbusGateway (v3.4.3-development)",
+    "chipFamily": "ESP32-S2",
+    "stage": "development",
+    "build": 170,
+    "variant": "with-psram",
+    "version": "v3.4.3",
+    "parts": [
+        {
+            "path": "https://tobiasfaust.github.io/SolaxModbusGateway/firmware/v3.4.3-170-development/firmware_ESP32-S2_psram/merged-firmware.ESP32-S2.v3.4.3-170.with-psram.development.bin",
+            "offset": 0
+        }
+    ]
+}
