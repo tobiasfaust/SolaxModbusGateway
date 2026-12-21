@@ -87,6 +87,18 @@ const combinedFunctionMap = {
   ...filesFunctionMap
 };
 
+/******************************************************************************************
+ * register a callback function by name, used by external modules like handlefiles.js
+ * *****************************************************************************************/
+// 'var' on purpose: handlefiles.js imports this module in a cycle and calls registerCallback
+// before this module body has run, so a 'const'/'let' would still be uninitialized (TDZ)
+var registeredCallbacks;
+export function registerCallback(name, fn) {
+  if (typeof fn !== 'function') { return; }
+  registeredCallbacks = registeredCallbacks || {};
+  registeredCallbacks[name] = fn;
+}
+
 export let ws;    // websocket handle
 var datavalues;   // form data values as string to check, if "needToSave" Dialog should be shown
 
@@ -411,6 +423,8 @@ export function handleJsonItems(json) {
 	// DOM objects now ready
   if (callbackFn && typeof combinedFunctionMap[callbackFn] === 'function') {
     combinedFunctionMap[callbackFn](json);
+  } else if (callbackFn && registeredCallbacks && typeof registeredCallbacks[callbackFn] === 'function') {
+    registeredCallbacks[callbackFn](json);
   }
 }
 

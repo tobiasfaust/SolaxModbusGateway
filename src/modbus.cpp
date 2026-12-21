@@ -95,6 +95,10 @@ void modbus::init(bool firstrun) {
 ********************************************************/
 void modbus::onValues(std::function<void(String&)> callback, std::list<String>* options) {
     this->onValuesCallback = callback;
+    // free the previous option list, it was allocated with new in MyWebServer::onWsEvent
+    if (this->onValuesOptions && this->onValuesOptions != options) {
+      delete this->onValuesOptions;
+    }
     this->onValuesOptions = options;
 }
 
